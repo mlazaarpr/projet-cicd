@@ -1,4 +1,4 @@
-"""Déploie un modèle livré : le télécharge depuis une release GitHub."""
+"""Déploie une version livrée : la télécharge depuis sa release GitHub."""
 import json
 import sys
 from pathlib import Path
@@ -7,16 +7,14 @@ import joblib
 import requests
 
 DEPOT = "mlazaarpr/projet-cicd"
-URL = f"https://github.com/{DEPOT}/releases"
 
-# sans argument : la dernière release ; sinon la version demandée (v1)
-if len(sys.argv) > 1:
-    base = f"{URL}/download/{sys.argv[1]}"
-else:
-    base = f"{URL}/latest/download"
+# la version à déployer est donnée au lancement, par exemple v1
+VERSION = sys.argv[1]
+URL = f"https://github.com/{DEPOT}/releases/download/{VERSION}"
+
 fichiers = {}
 for nom in ["model.joblib", "info.json"]:
-    r = requests.get(f"{base}/{nom}", timeout=30)
+    r = requests.get(f"{URL}/{nom}", timeout=30)
     r.raise_for_status()
     fichiers[nom] = r.content
 
