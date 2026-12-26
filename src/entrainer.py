@@ -7,7 +7,7 @@ import joblib
 
 from src.modele import charger, construire, decouper, evaluer
 
-C = 1.0
+C = 0.1
 
 X, y = charger()
 X_tr, X_te, y_tr, y_te = decouper(X, y)
