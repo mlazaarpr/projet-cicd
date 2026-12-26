@@ -1,0 +1,18 @@
+{
+name: cd,
+on: {push: {branches: [main]}},
+permissions: {contents: write},
+env: {VERSION: "v${{ github.run_number }}"},
+jobs: {livrer: {runs-on: ubuntu-latest, steps: [
+{uses: actions/checkout@v7},
+{uses: actions/setup-python@v7, with: {python-version: "3.11"}},
+{name: Installer, run: pip install -r requirements.txt},
+{name: Lint, run: flake8 src tests},
+{name: Tests, run: python -m pytest},
+{name: Entraîner, run: python -m src.entrainer},
+{name: Seuil de qualité, run: python -m src.controler},
+{name: Publier, env: {GH_TOKEN: "${{ github.token }}"},
+run: gh release create $VERSION --target $GITHUB_SHA --generate-notes
+models/model.joblib models/info.json}
+]}}
+}

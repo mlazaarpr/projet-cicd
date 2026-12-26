@@ -1,0 +1,12 @@
+{
+    "rayon": 17.99,
+    "texture": 10.38,
+    "perimetre": 122.8,
+    "aire": 1001.0,
+    "lissage": 0.1184,
+    "compacite": 0.2776,
+    "concavite": 0.3001,
+    "points_concaves": 0.1471,
+    "symetrie": 0.2419,
+    "dimension_fractale": 0.07871
+}
