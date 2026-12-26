@@ -1,0 +1,13 @@
+{
+name: ci,
+on: {pull_request: {branches: [main]}},
+jobs: {verifier: {runs-on: ubuntu-latest, steps: [
+{uses: actions/checkout@v7},
+{uses: actions/setup-python@v7, with: {python-version: "3.11"}},
+{name: Installer, run: pip install -r requirements.txt},
+{name: Lint, run: flake8 src tests},
+{name: Tests, run: python -m pytest},
+{name: Entraîner, run: python -m src.entrainer},
+{name: Seuil de qualité, run: python -m src.controler}
+]}}
+}
